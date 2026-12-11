@@ -7,19 +7,15 @@
   <meta name="description" content="Kusada Agricultural Product Processing Enterprises (KAPPE) — Bio-fortified Steam Grain Couscous (Wasa-Wasa), smallholder outgrower empowerment, and the Gida-Gida AI Safety & Civic Literacy Initiative (GAISCLI) in Kusada LGA, Katsina State, Nigeria." />
   <style>
     /* ==========================================================================
-       KAPPE BRAND DESIGN TOKENS & BASE STYLES
-       Palette derived from Official KAPPE Logo:
-       - Deep Emerald Forest Green: #0f5132 / #0b3d24
-       - Golden Wheat / Harvest Amber: #d99b16 / #f59e0b
-       - Soft Cream / Off-White: #f8faf8
-       - Slate Charcoal: #1e293b
+       1. DESIGN TOKENS & COLOR SYSTEM
+       Derived from the KAPPE Brand Emblem (Deep Emerald Green + Golden Amber)
        ========================================================================== */
     :root {
-      --emerald-950: #062616;
-      --emerald-900: #0b3d24;
+      --emerald-950: #052214;
+      --emerald-900: #0a3a22;
       --emerald-800: #0f5132;
       --emerald-700: #166b43;
-      --emerald-100: #e5f3ec;
+      --emerald-100: #dff2e8;
       --emerald-50: #f2f9f5;
 
       --gold-600: #b47d0e;
@@ -28,23 +24,24 @@
       --gold-100: #fef3c7;
       --gold-50: #fffbeb;
 
-      --cream-bg: #f8faf8;
-      --slate-900: #0f172a;
-      --slate-800: #1e293b;
-      --slate-600: #475569;
-      --slate-500: #64748b;
-      --slate-200: #e2e8f0;
-      --slate-100: #f1f5f9;
+      --surface-page: #f8faf8;
+      --surface-card: #ffffff;
+      --ink-primary: #0f172a;
+      --ink-body: #1e293b;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border-soft: #e2e8f0;
       --white: #ffffff;
 
-      --header-height: 76px;
+      --header-h: 76px;
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
-      --radius-full: 9999px;
-      --shadow-sm: 0 2px 8px rgba(11, 61, 36, 0.06);
-      --shadow-md: 0 10px 25px -5px rgba(11, 61, 36, 0.08), 0 4px 10px -4px rgba(11, 61, 36, 0.04);
-      --shadow-lg: 0 20px 35px -10px rgba(6, 38, 22, 0.28);
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 2px 8px rgba(10, 58, 34, 0.06);
+      --shadow-md: 0 10px 24px -6px rgba(10, 58, 34, 0.09), 0 4px 10px -4px rgba(10, 58, 34, 0.04);
+      --shadow-lg: 0 20px 36px -12px rgba(5, 34, 20, 0.28);
     }
 
     *, *::before, *::after {
@@ -55,17 +52,22 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-height) + 18px);
+      scroll-padding-top: calc(var(--header-h) + 20px);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--slate-800);
-      background-color: var(--cream-bg);
+      font-size: 16px;
       line-height: 1.6;
+      color: var(--ink-body);
+      background-color: var(--surface-page);
       -webkit-text-size-adjust: 100%;
     }
 
     body {
+      display: block;
+      visibility: visible;
+      opacity: 1;
+      background-color: var(--surface-page);
+      color: var(--ink-body);
       overflow-x: hidden;
-      background-color: var(--cream-bg);
     }
 
     a {
@@ -75,6 +77,11 @@
 
     ul {
       list-style: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
     }
 
     button, input, select, textarea {
@@ -90,15 +97,14 @@
     }
 
     /* ==========================================================================
-       STICKY HEADER & OFFICIAL KAPPE LOGO
+       2. STICKY HEADER, OFFICIAL KAPPE EMBLEM & NAVIGATION
        ========================================================================== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--slate-200);
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
       box-shadow: var(--shadow-sm);
     }
 
@@ -106,8 +112,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: var(--header-height);
+      min-height: var(--header-h);
       gap: 12px;
+      padding: 8px 0;
     }
 
     .brand-lockup {
@@ -126,13 +133,13 @@
     .brand-wordmark {
       display: flex;
       flex-direction: column;
-      line-height: 1.05;
+      line-height: 1.08;
     }
 
     .brand-title {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 800;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       letter-spacing: 0.03em;
       color: var(--emerald-800);
     }
@@ -159,13 +166,16 @@
 
     .desktop-nav a {
       font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--slate-800);
-      transition: color 0.2s ease;
+      font-weight: 700;
+      color: var(--ink-body);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
     .desktop-nav a:hover {
       color: var(--emerald-800);
+      border-bottom-color: var(--gold-500);
     }
 
     .header-actions {
@@ -178,7 +188,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: var(--radius-sm);
       background-color: var(--emerald-800);
       color: var(--white);
@@ -186,7 +196,7 @@
       font-weight: 700;
       border: 1px solid var(--emerald-800);
       cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      transition: background-color 0.2s ease;
     }
 
     .btn-header-cta:hover {
@@ -200,13 +210,13 @@
       width: 42px;
       height: 42px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--border-soft);
       background: var(--white);
       color: var(--emerald-900);
       cursor: pointer;
     }
 
-    /* Mobile quick-jump bar for effortless one-tap navigation on phones */
+    /* Mobile quick-jump bar for one-tap section navigation */
     .mobile-quick-bar {
       display: flex;
       align-items: center;
@@ -225,16 +235,17 @@
     .mobile-quick-pill {
       flex-shrink: 0;
       padding: 6px 13px;
-      border-radius: var(--radius-full);
+      border-radius: var(--radius-pill);
       background: var(--white);
       border: 1px solid var(--emerald-100);
       color: var(--emerald-900);
       font-size: 0.78rem;
       font-weight: 700;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .mobile-quick-pill:hover, .mobile-quick-pill:active {
+    .mobile-quick-pill:hover,
+    .mobile-quick-pill:focus {
       background: var(--emerald-800);
       color: var(--white);
       border-color: var(--emerald-800);
@@ -243,8 +254,8 @@
     .mobile-drawer {
       display: none;
       background: var(--white);
-      border-top: 1px solid var(--slate-200);
-      padding: 16px 20px 22px;
+      border-top: 1px solid var(--border-soft);
+      padding: 12px 20px 18px;
       box-shadow: var(--shadow-md);
     }
 
@@ -256,9 +267,9 @@
       display: block;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
-      font-weight: 600;
-      color: var(--slate-800);
-      border-bottom: 1px solid var(--slate-100);
+      font-weight: 700;
+      color: var(--ink-body);
+      border-bottom: 1px solid #f1f5f9;
     }
 
     .mobile-drawer a:last-child {
@@ -274,26 +285,28 @@
       .desktop-nav {
         display: flex;
       }
-      .mobile-menu-toggle, .mobile-quick-bar, .mobile-drawer {
+      .mobile-menu-toggle,
+      .mobile-quick-bar,
+      .mobile-drawer {
         display: none !important;
       }
     }
 
     /* ==========================================================================
-       HERO SECTION
+       3. HERO SECTION & VALUE CHAIN TO COMMUNITY CARD
        ========================================================================== */
     .hero {
       position: relative;
       background:
-        radial-gradient(circle at 85% 18%, rgba(245, 158, 11, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(15, 81, 50, 0.5) 0%, transparent 50%),
-        linear-gradient(155deg, var(--emerald-950) 0%, var(--emerald-900) 52%, #125d39 100%);
+        radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 10% 85%, rgba(22, 107, 67, 0.55) 0%, transparent 50%),
+        linear-gradient(155deg, var(--emerald-950) 0%, var(--emerald-900) 54%, #115b38 100%);
       color: var(--white);
       padding: 56px 0 68px;
       overflow: hidden;
     }
 
-    .hero-grid-overlay {
+    .hero-grid-pattern {
       position: absolute;
       inset: 0;
       background-image:
@@ -317,7 +330,7 @@
         padding: 84px 0 92px;
       }
       .hero-layout {
-        grid-template-columns: 1.25fr 0.85fr;
+        grid-template-columns: 1.24fr 0.86fr;
         gap: 48px;
       }
     }
@@ -327,7 +340,7 @@
       align-items: center;
       gap: 8px;
       padding: 7px 14px;
-      border-radius: var(--radius-full);
+      border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.45);
       color: var(--gold-100);
@@ -345,12 +358,12 @@
     }
 
     .hero-title {
-      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-size: clamp(2rem, 5vw, 3.2rem);
       font-weight: 800;
-      line-height: 1.14;
+      line-height: 1.15;
       letter-spacing: -0.02em;
-      margin-bottom: 20px;
       color: var(--white);
+      margin-bottom: 20px;
     }
 
     .hero-title .accent {
@@ -358,10 +371,10 @@
     }
 
     .hero-description {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       line-height: 1.68;
       color: rgba(255, 255, 255, 0.92);
-      max-width: 640px;
+      max-width: 650px;
       margin-bottom: 30px;
     }
 
@@ -450,14 +463,14 @@
 
     .metric-label {
       font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.85);
       margin-top: 4px;
       line-height: 1.3;
     }
 
-    /* Hero Right Card */
+    /* Hero Right Card: Value Chain to Community */
     .hero-summary-card {
-      background: rgba(6, 38, 22, 0.82);
+      background: rgba(5, 34, 20, 0.86);
       border: 1px solid rgba(245, 158, 11, 0.35);
       border-radius: var(--radius-lg);
       padding: 26px;
@@ -488,6 +501,18 @@
       margin-top: 2px;
     }
 
+    .icon-badge-sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold-400);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .mini-pillar {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -508,7 +533,7 @@
 
     .mini-pillar p {
       font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.86);
       line-height: 1.55;
     }
 
@@ -516,10 +541,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 10px;
       padding-top: 8px;
       font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .hero-card-footer a {
@@ -540,7 +566,7 @@
     }
 
     /* ==========================================================================
-       SHARED SECTION HEADERS & LAYOUTS
+       4. SECTION HEADERS & SHARED LAYOUTS
        ========================================================================== */
     .section {
       padding: 72px 0;
@@ -554,14 +580,14 @@
 
     .section-header {
       text-align: center;
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto 44px;
     }
 
     .section-pill {
       display: inline-block;
       padding: 6px 14px;
-      border-radius: var(--radius-full);
+      border-radius: var(--radius-pill);
       background: var(--emerald-100);
       color: var(--emerald-800);
       font-size: 0.75rem;
@@ -579,7 +605,7 @@
     .section-title {
       font-size: clamp(1.75rem, 3.8vw, 2.45rem);
       font-weight: 800;
-      color: var(--slate-900);
+      color: var(--ink-primary);
       line-height: 1.2;
       letter-spacing: -0.015em;
       margin-bottom: 14px;
@@ -587,12 +613,12 @@
 
     .section-subtitle {
       font-size: 1.02rem;
-      color: var(--slate-600);
+      color: var(--ink-muted);
       line-height: 1.65;
     }
 
     /* ==========================================================================
-       ABOUT KAPPE SECTION
+       5. ABOUT KAPPE SECTION (#about)
        ========================================================================== */
     .highlight-chips {
       display: flex;
@@ -627,8 +653,8 @@
 
     .chip-slate {
       background: var(--white);
-      border: 1px solid var(--slate-200);
-      color: var(--slate-800);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-body);
     }
 
     .about-grid {
@@ -645,8 +671,8 @@
     }
 
     .about-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
       padding: 30px;
       box-shadow: var(--shadow-md);
@@ -660,7 +686,7 @@
     }
 
     .about-card p {
-      color: var(--slate-600);
+      color: var(--ink-muted);
       margin-bottom: 16px;
       line-height: 1.68;
     }
@@ -693,20 +719,8 @@
       margin-bottom: 14px;
     }
 
-    .icon-badge-sm {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--gold-400);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
     /* ==========================================================================
-       CORE SOLUTIONS & PILLARS (#solutions & #gaiscli)
+       6. CORE SOLUTIONS & GAISCLI SECTION (#solutions)
        ========================================================================== */
     .pillars-grid {
       display: grid;
@@ -722,8 +736,8 @@
     }
 
     .pillar-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-lg);
       padding: 32px;
       box-shadow: var(--shadow-md);
@@ -775,7 +789,7 @@
     }
 
     .pillar-card:not(.civic-theme) .pillar-title {
-      color: var(--slate-900);
+      color: var(--ink-primary);
     }
 
     .pillar-intro {
@@ -785,14 +799,13 @@
     }
 
     .pillar-card:not(.civic-theme) .pillar-intro {
-      color: var(--slate-600);
+      color: var(--ink-muted);
     }
 
     .pillar-card.civic-theme .pillar-intro {
       color: rgba(255, 255, 255, 0.9);
     }
 
-    /* Triple-blend bar */
     .blend-box {
       background: var(--emerald-50);
       border: 1px solid var(--emerald-100);
@@ -813,10 +826,1399 @@
     .blend-bar {
       display: flex;
       height: 12px;
-      border-radius: var(--radius-full);
+      border-radius: var(--radius-pill);
       overflow: hidden;
       margin-bottom: 12px;
-      background: var(--slate-200);
+      background: var(--border-soft);
     }
 
-    .blend-seg-soy { width: 40%; bac
+    .blend-seg-soy { width: 40%; background: var(--emerald-800); }
+    .blend-seg-cassava { width: 35%; background: var(--gold-500); }
+    .blend-seg-sorghum { width: 25%; background: var(--emerald-950); }
+
+    .blend-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-body);
+    }
+
+    .blend-legend strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--emerald-900);
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .feature-item svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 520px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--gold-400);
+      color: var(--emerald-950);
+      font-weight: 800;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--white);
+    }
+
+    .step-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      margin-bottom: 4px;
+    }
+
+    .step-card p {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.45;
+    }
+
+    .rollout-banner {
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 3px solid var(--gold-400);
+      padding: 12px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 24px;
+    }
+
+    /* ==========================================================================
+       7. CORE LEADERSHIP TEAM SECTION (#team) — 4 MEMBERS
+       ========================================================================== */
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 780px) {
+      .leadership-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+    }
+
+    .leader-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .leader-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(15, 81, 50, 0.35);
+    }
+
+    .leader-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .leader-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--emerald-800), var(--emerald-950));
+      color: var(--gold-400);
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .leader-name {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .leader-role {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+      line-height: 1.35;
+    }
+
+    .leader-cred {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: var(--gold-100);
+      color: #785308;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .leader-bio {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+      margin-bottom: 14px;
+    }
+
+    .leader-full-bio {
+      display: none;
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--ink-body);
+      line-height: 1.6;
+    }
+
+    .leader-full-bio.expanded {
+      display: block;
+    }
+
+    .leader-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .domain-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      border: 1px solid var(--emerald-100);
+      color: var(--emerald-900);
+    }
+
+    .btn-bio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      background: #f1f5f9;
+      border: 1px solid var(--border-soft);
+      color: var(--emerald-900);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-bio-toggle:hover {
+      background: var(--emerald-100);
+      border-color: var(--emerald-800);
+    }
+
+    .btn-bio-toggle svg {
+      transition: transform 0.2s ease;
+    }
+
+    .btn-bio-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE PARTNERSHIP & INQUIRY SECTION (#partner)
+       ========================================================================== */
+    .partner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .partner-grid {
+        grid-template-columns: 0.88fr 1.12fr;
+        gap: 40px;
+      }
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-card:hover {
+      border-color: var(--emerald-800);
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-subtle);
+      margin-bottom: 3px;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .contact-value.link {
+      color: var(--emerald-800);
+    }
+
+    .form-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-card .form-sub {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-body);
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: var(--white);
+      color: var(--ink-primary);
+      font-size: 0.96rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--emerald-800);
+      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.14);
+    }
+
+    .form-status {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .form-status.success {
+      display: block;
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-800);
+      color: var(--emerald-900);
+    }
+
+    .dispatch-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .dispatch-buttons {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--emerald-800);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--emerald-900);
+      transform: translateY(-1px);
+    }
+
+    .btn-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: var(--gold-400);
+      color: var(--emerald-950);
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-email:hover {
+      background: var(--gold-500);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       9. FOOTER & NAVIGATION HIGHLIGHT FEEDBACK
+       ========================================================================== */
+    .site-footer {
+      background: var(--emerald-950);
+      color: rgba(255, 255, 255, 0.86);
+      padding: 56px 0 32px;
+      border-top: 4px solid var(--gold-500);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 820px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 0.8fr 1fr;
+      }
+    }
+
+    .footer-brand-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .footer-heading {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-400);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-400);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (min-width: 700px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    @keyframes targetPulse {
+      0% { box-shadow: inset 0 0 0 3px rgba(217, 155, 22, 0.65); }
+      100% { box-shadow: inset 0 0 0 0 rgba(217, 155, 22, 0); }
+    }
+
+    .section-highlight {
+      animation: targetPulse 1.2s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER WITH OFFICIAL KAPPE LOGO EMBLEM & WORDMARK
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Kusada Agricultural Product Processing Enterprises Home">
+        <svg class="brand-emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KAPPE Official Emblem">
+          <circle cx="60" cy="60" r="56" fill="#FFFFFF" />
+          <path d="M26 76 A36 36 0 0 0 94 76 L87 72 A28 28 0 0 1 33 72 Z" fill="#CBD5E1" />
+          <path d="M35 84 L38 78 M47 89 L49 82 M60 91 L60 84 M73 89 L71 82 M85 84 L82 78" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M31 24 A44 44 0 1 0 101 74" stroke="#0f5132" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M56 96 C55 72 52 50 40 28" stroke="#0f5132" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M54 84 C38 80 28 73 22 66 C34 65 45 70 54 78 Z" fill="#166b43" />
+          <path d="M56 80 C72 76 84 68 92 56 C80 60 67 66 56 74 Z" fill="#0f5132" />
+          <ellipse cx="42" cy="58" rx="8" ry="3.5" transform="rotate(-32 42 58)" fill="#166b43" />
+          <ellipse cx="38" cy="48" rx="8" ry="3.5" transform="rotate(-32 38 48)" fill="#166b43" />
+          <ellipse cx="34" cy="38" rx="7.5" ry="3.2" transform="rotate(-32 34 38)" fill="#166b43" />
+          <ellipse cx="52" cy="52" rx="7.5" ry="3.2" transform="rotate(28 52 52)" fill="#0f5132" />
+          <ellipse cx="48" cy="42" rx="7.5" ry="3.2" transform="rotate(28 48 42)" fill="#0f5132" />
+          <ellipse cx="44" cy="32" rx="7" ry="3" transform="rotate(28 44 32)" fill="#0f5132" />
+          <path d="M57 68 C61 52 60 38 56 26" stroke="#166b43" stroke-width="3.5" stroke-linecap="round" />
+          <ellipse cx="55" cy="23" rx="6.5" ry="8.5" transform="rotate(-12 55 23)" fill="#f59e0b" stroke="#0f5132" stroke-width="2" />
+          <circle cx="53.5" cy="21" r="1.5" fill="#fffbeb" />
+          <path d="M61 88 C65 68 74 50 92 30" stroke="#d99b16" stroke-width="3.8" stroke-linecap="round" />
+          <ellipse cx="70" cy="56" rx="7.5" ry="3.2" transform="rotate(-55 70 56)" fill="#d99b16" />
+          <ellipse cx="76" cy="47" rx="7.5" ry="3.2" transform="rotate(-55 76 47)" fill="#d99b16" />
+          <ellipse cx="82" cy="39" rx="7" ry="3" transform="rotate(-55 82 39)" fill="#f59e0b" />
+          <ellipse cx="78" cy="60" rx="7.5" ry="3.2" transform="rotate(-15 78 60)" fill="#f59e0b" />
+          <ellipse cx="84" cy="51" rx="7.5" ry="3.2" transform="rotate(-15 84 51)" fill="#f59e0b" />
+          <ellipse cx="90" cy="43" rx="7" ry="3" transform="rotate(-15 90 43)" fill="#d99b16" />
+          <path d="M92 30 L101 20 M88 34 L97 23" stroke="#d99b16" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+
+        <div class="brand-wordmark">
+          <span class="brand-title">KAPPE</span>
+          <span class="brand-subtitle">
+            Kusada Agricultural Product
+            <span>Processing Enterprises</span>
+          </span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#team">Team</a>
+        <a href="#partner">Partner</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#partner" class="btn-header-cta">
+          <span>Partner</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick-Jump Pill Bar -->
+    <nav class="mobile-quick-bar" aria-label="Quick Section Jump">
+      <a href="#about" class="mobile-quick-pill">About</a>
+      <a href="#solutions" class="mobile-quick-pill">Solutions</a>
+      <a href="#team" class="mobile-quick-pill">Team</a>
+      <a href="#partner" class="mobile-quick-pill">Partner</a>
+    </nav>
+
+    <!-- Collapsible Mobile Menu Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="#about">About KAPPE</a>
+      <a href="#solutions">Solutions &amp; GAISCLI Initiative</a>
+      <a href="#team">Core Leadership Team (4)</a>
+      <a href="#partner">Partner &amp; Contact Form</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION & VALUE CHAIN TO COMMUNITY CARD
+       ======================================================================== -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid-pattern"></div>
+      <div class="container hero-layout">
+        <div>
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Kusada LGA, Katsina State, Nigeria &bull; YAI Alumni Enterprise</span>
+          </div>
+
+          <h1 class="hero-title">
+            Transforming Local Harvests &amp; Empowering Rural Communities in <span class="accent">Northern Nigeria</span>
+          </h1>
+
+          <p class="hero-description">
+            Kusada Agricultural Product Processing Enterprises (KAPPE) converts locally sourced soybean, cassava, and sorghum into high-protein <strong>Steam Grain Couscous (Wasa-Wasa: 40% Soybean, 35% Cassava, 25% Sorghum)</strong> through clean agro-processing—while advancing rural digital resilience via the bilingual <strong>Gida-Gida AI Safety &amp; Civic Literacy Initiative (GAISCLI)</strong>.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#solutions" class="btn-primary-gold">
+              <span>Explore Our Solutions</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="#partner" class="btn-secondary-outline">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Partner With KAPPE</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-value">100%</div>
+              <div class="metric-label">Locally Sourced Crops</div>
+            </div>
+            <div>
+              <div class="metric-value white">200+</div>
+              <div class="metric-label">Target Outgrowers</div>
+            </div>
+            <div>
+              <div class="metric-value">2-in-1</div>
+              <div class="metric-label">Agro &amp; Civic Impact</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Value Chain to Community Overview Card -->
+        <aside class="hero-summary-card" aria-label="Value Chain to Community Overview">
+          <div class="card-header-row">
+            <div>
+              <div class="card-kicker">Integrated Enterprise Model</div>
+              <h2 class="card-heading">Value Chain to Community</h2>
+            </div>
+            <div class="icon-badge-sm" style="width:42px;height:42px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 5c0 4 3 8 9 7Z"/><path d="M12 12c0-5 5-8 9-7 0 4-3 8-9 7Z"/></svg>
+            </div>
+          </div>
+
+          <div class="mini-pillar">
+            <div class="mini-pillar-title">
+              <span class="icon-badge-sm">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </span>
+              <span>Bio-Fortified Agro-Processing</span>
+            </div>
+            <p>
+              Triple-blend Steam Grain Couscous (<strong style="color:#f59e0b;">40% Soybean, 35% Cassava, 25% Sorghum</strong>) processed via clean hybrid solar dehydration with 200+ target smallholder outgrowers.
+            </p>
+          </div>
+
+          <div class="mini-pillar">
+            <div class="mini-pillar-title">
+              <span class="icon-badge-sm" style="color:#6EE7B7;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <span>GAISCLI Civic &amp; AI Safety</span>
+            </div>
+            <p>
+              Offline-first Hausa &amp; English digital safety tools protecting students, teachers, and citizens from deepfakes, exam scams, and misinformation.
+            </p>
+          </div>
+
+          <div class="hero-card-footer">
+            <span>Kusada LGA, Katsina</span>
+            <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener">
+              <span>Launch GAISCLI PWA</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ABOUT KAPPE SECTION (#about)
+         ======================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill">About KAPPE</span>
+          <h2 class="section-title">A Dual-Impact Enterprise Rooted in Kusada, Katsina State</h2>
+          <p class="section-subtitle">
+            Founded to bridge rural agricultural value addition and grassroots community resilience, KAPPE combines sustainable food manufacturing with youth-focused civic technology.
+          </p>
+        </div>
+
+        <div class="highlight-chips">
+          <div class="chip chip-gold">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+            <span>40% Soybean / 35% Cassava / 25% Sorghum Triple-Blend</span>
+          </div>
+          <div class="chip chip-green">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>200+ Target Smallholder Outgrowers</span>
+          </div>
+          <div class="chip chip-slate">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+            <span>Bilingual Hausa / English Digital Safety</span>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>Solving Post-Harvest Waste, Malnutrition &amp; Digital Vulnerability</h3>
+            <p>
+              Across Northern Nigeria, smallholder farming families lose significant harvest value due to inadequate local processing and weather-dependent open-air drying, while households face protein-energy malnutrition. <strong>Kusada Agricultural Product Processing Enterprises (KAPPE)</strong> directly addresses both challenges by sourcing soybean, cassava, and sorghum from local outgrowers—prioritizing women and youth—and transforming them into hygienic, shelf-stable, high-protein <strong>Steam Grain Couscous (Wasa-Wasa)</strong>.
+            </p>
+            <p style="margin-bottom:0;">
+              Recognizing that modern rural resilience also requires safe access to information, KAPPE leads the <strong>Gida-Gida AI Safety &amp; Civic Literacy Initiative (GAISCLI)</strong>—delivering offline-first Hausa and English verification tools, USSD/mobile readiness, and school digital champion training across Kusada Local Government Area.
+            </p>
+          </div>
+
+          <div class="hq-box">
+            <div>
+              <h3>Headquarters &amp; Processing Hub</h3>
+              <p style="font-size:0.88rem;color:rgba(255,255,255,0.82);margin-bottom:18px;">
+                Strategically located in Kusada LGA to serve farming communities and institutional buyers across Katsina State and North-West Nigeria.
+              </p>
+
+              <div class="hq-detail">
+                <span class="icon-badge-sm">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span>Hayin Gada / Along Ingawa Road (Opp. Pilot Primary School), Kusada LGA, Katsina State, Nigeria.</span>
+              </div>
+
+              <div class="hq-detail" style="margin-bottom:0;">
+                <span class="icon-badge-sm">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                </span>
+                <span>Supported through the Young Africa Innovates (YAI) Programme (UNDP &amp; Mastercard Foundation).</span>
+              </div>
+            </div>
+
+            <a href="#partner" class="btn-primary-gold" style="width:100%;">
+              <span>Connect With Our Team</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         CORE SOLUTIONS & GAISCLI INITIATIVE (#solutions)
+         ======================================================================== -->
+    <section id="solutions" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill gold">Core Pillars &amp; Solutions</span>
+          <h2 class="section-title">Integrated Agro-Processing &amp; Civic Technology</h2>
+          <p class="section-subtitle">
+            Two complementary pillars designed to strengthen household nutrition, smallholder incomes, and youth digital literacy.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar A: Agro-Processing -->
+          <article class="pillar-card">
+            <div>
+              <div class="pillar-top-row">
+                <span class="pillar-tag agro">Pillar A &bull; Core Enterprise</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f5132" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 5c0 4 3 8 9 7Z"/><path d="M12 12c0-5 5-8 9-7 0 4-3 8-9 7Z"/></svg>
+              </div>
+
+              <h3 class="pillar-title">Sustainable Agro-Processing &amp; Food Security</h3>
+              <p class="pillar-intro">
+                Transforming regional staple crops into bio-fortified <strong>Steam Grain Couscous (Wasa-Wasa)</strong> using clean, hygienic processing technology that reduces open-air contamination and post-harvest spoilage.
+              </p>
+
+              <div class="blend-box">
+                <div class="blend-label">Bio-Fortified Triple-Blend Formulation</div>
+                <div class="blend-bar" role="img" aria-label="40% Soybean, 35% Cassava, 25% Sorghum">
+                  <div class="blend-seg-soy"></div>
+                  <div class="blend-seg-cassava"></div>
+                  <div class="blend-seg-sorghum"></div>
+                </div>
+                <div class="blend-legend">
+                  <div><strong>40%</strong>Soybean (Protein)</div>
+                  <div><strong>35%</strong>Cassava (Energy)</div>
+                  <div><strong>25%</strong>Sorghum (Micronutrients)</div>
+                </div>
+              </div>
+
+              <ul class="feature-list">
+                <li class="feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f5132" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Clean Hybrid Solar Dehydration:</strong> Enclosed solar drying, rotary granulation, and stainless-steel steam decks scaling toward 10+ metric tons/month.</span>
+                </li>
+                <li class="feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f5132" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Smallholder Outgrower Network:</strong> Guaranteed fair farmgate purchasing prioritizing 200+ women and youth farmers across Katsina State.</span>
+                </li>
+                <li class="feature-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f5132" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Institutional &amp; Retail Supply:</strong> Ready-to-cook, shelf-stable supply for boarding schools, community feeding programs, and regional grain merchants.</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#partner" class="btn-whatsapp" style="width:100%;">
+              <span>Request Wholesale / Institutional Supply</span>
+            </a>
+          </article>
+
+          <!-- Pillar B: GAISCLI -->
+          <article class="pillar-card civic-theme">
+            <div>
+              <div class="pillar-top-row">
+                <span class="pillar-tag civic">Pillar B &bull; Community Impact Arm</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+
+              <h3 class="pillar-title">Gida-Gida AI Safety &amp; Civic Literacy Initiative (GAISCLI)</h3>
+              <p class="pillar-intro">
+                A grassroots, bilingual (<strong>Hausa &amp; English</strong>) offline-first digital resilience program helping secondary school students, teachers, and everyday citizens detect AI deepfakes, fake scholarship/exam notices, and phishing scams.
+              </p>
+
+              <div class="steps-grid">
+                <div class="step-card">
+                  <div class="step-num">1</div>
+                  <div class="step-title">Madogara</div>
+                  <div class="step-sub">Source</div>
+                  <p>Verify who created or sent the link, notice, or media before trusting it.</p>
+                </div>
+                <div class="step-card">
+                  <div class="step-num">2</div>
+                  <div class="step-title">Shaida</div>
+                  <div class="step-sub">Evidence</div>
+                  <p>Check factual proof and official records against manipulated visuals.</p>
+                </div>
+                <div class="step-card">
+                  <div class="step-num">3</div>
+                  <div class="step-title">Dakata</div>
+                  <div class="step-sub">Urgency</div>
+                  <p>Pause when pressured by fear, panic, or "act-now" scam traps.</p>
+                </div>
+              </div>
+
+              <div class="rollout-banner">
+                <strong>School Rollout &amp; Council Endorsement:</strong> Launching at <strong>GSS Kusada</strong> and <strong>GDSS Dangamau</strong> with formal endorsement from <strong>Kusada Local Government Council (Executive Chairman Hon. Malam Sani Aminu Dangamau)</strong>, training teacher and student Digital Champions.
+              </div>
+            </div>
+
+            <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener" class="btn-primary-gold" style="width:100%;">
+              <span>Open Live GAISCLI PWA &rarr;</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         CORE LEADERSHIP TEAM SECTION (#team) — 4 MEMBERS
+         ======================================================================== -->
+    <section id="team" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill">Core Leadership Team</span>
+          <h2 class="section-title">Multidisciplinary Governance &amp; Execution</h2>
+          <p class="section-subtitle">
+            Combining public health nutrition, academic research rigor, rural digital &amp; AI systems engineering, and grassroots school and farmer mobilization in Kusada LGA.
+          </p>
+        </div>
+
+        <div class="leadership-grid">
+          <!-- 1. Ahmad Sani Kusada -->
+          <article class="leader-card">
+            <div>
+              <div class="leader-header">
+                <div class="leader-avatar">ASK</div>
+                <div>
+                  <h3 class="leader-name">Ahmad Sani Kusada</h3>
+                  <div class="leader-role">Founder, CEO &amp; GAISCLI Project Lead</div>
+                </div>
+              </div>
+
+              <div class="leader-cred">BMLS, MSc Public Health (in view)</div>
+
+              <p class="leader-bio">
+                Over 10 years of experience in public health programming, disease surveillance, agro-processing enterprise development, and grassroots community mobilization across Northern Nigeria.
+              </p>
+
+              <div id="bio-ask" class="leader-full-bio">
+                Directs KAPPE’s commercial agro-processing operations, bio-fortified Steam Grain Couscous formulation, and institutional partnerships, while leading the software architecture and grassroots rollout of the bilingual Gida-Gida AI Safety &amp; Civic Literacy Initiative (GAISCLI).
+                <div class="leader-tags">
+                  <span class="domain-tag">Public Health Nutrition</span>
+                  <span class="domain-tag">Agro-Enterprise Strategy</span>
+                  <span class="domain-tag">Civic Tech &amp; PWA Lead</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-bio-toggle" data-target="bio-ask" aria-expanded="false">
+              <span>Read Full Bio</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </article>
+
+          <!-- 2. Dr. Gaddafi Sani -->
+          <article class="leader-card">
+            <div>
+              <div class="leader-header">
+                <div class="leader-avatar">GS</div>
+                <div>
+                  <h3 class="leader-name">Dr. Gaddafi Sani</h3>
+                  <div class="leader-role">Co-Lead &amp; Research Advisor</div>
+                </div>
+              </div>
+
+              <div class="leader-cred">Ph.D., Lecturer I, Dept. of Animal Science, Federal University Dutsin-Ma</div>
+
+              <p class="leader-bio">
+                Over 45 peer-reviewed publications; advises on agricultural value chains, scientific quality standards, and population/community analytics for KAPPE and GAISCLI.
+              </p>
+
+              <div id="bio-gs" class="leader-full-bio">
+                Provides academic rigor, curriculum validation, and empirical pre- and post-pilot evaluation design for school digital literacy cohorts, alongside scientific advisory on food/feed quality assurance and smallholder agricultural productivity.
+                <div class="leader-tags">
+                  <span class="domain-tag">Agricultural Value Chains</span>
+                  <span class="domain-tag">45+ Publications</span>
+                  <span class="domain-tag">Impact Evaluation</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-bio-toggle" data-target="bio-gs" aria-expanded="false">
+              <span>Read Full Bio</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </article>
+
+          <!-- 3. Abdulrahman Nasir Sada -->
+          <article class="leader-card">
+            <div>
+              <div class="leader-header">
+                <div class="leader-avatar">ANS</div>
+                <div>
+                  <h3 class="leader-name">Abdulrahman Nasir Sada</h3>
+                  <div class="leader-role">ICT Specialist &amp; Rural Digital Systems Lead</div>
+                </div>
+              </div>
+
+              <div class="leader-cred">PhD Student in Computer Science &bull; Federal University Dutsin-Ma</div>
+
+              <p class="leader-bio">
+                Specializes in software development, digital platforms, USSD/SMS systems, and mobile solutions for rural users, with research in AI, Machine Learning, Data Science, Cybersecurity, IoT, and digital health data systems.
+              </p>
+
+              <div id="bio-ans" class="leader-full-bio">
+                Abdulrahman Nasir Sada is a Computer Science academic, researcher, and technology enthusiast from Nigeria, pursuing a PhD in Computer Science at Federal University Dutsin-Ma. Passionate about teaching, academic research, and technological innovation, he has hands-on experience in data collection, digital health programmes, research activities, and community development—applying AI, Machine Learning, Data Science, Cybersecurity, and Internet of Things (IoT) to solve real-world educational and societal challenges.
+                <div class="leader-tags">
+                  <span class="domain-tag">Software &amp; Digital Platforms</span>
+                  <span class="domain-tag">USSD/SMS &amp; Rural Mobile</span>
+                  <span class="domain-tag">AI, ML &amp; Data Science</span>
+                  <span class="domain-tag">Cybersecurity &amp; IoT</span>
+                  <span class="domain-tag">Digital Health</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-bio-toggle" data-target="bio-ans" aria-expanded="false">
+              <span>Read Full Bio</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </article>
+
+          <!-- 4. Uzairu Hussaini Bako -->
+          <article class="leader-card">
+            <div>
+              <div class="leader-header">
+                <div class="leader-avatar">UHB</div>
+                <div>
+                  <h3 class="leader-name">Uzairu Hussaini Bako</h3>
+                  <div class="leader-role">Field, Logistics &amp; School Coordination Lead</div>
+                </div>
+              </div>
+
+              <div class="leader-cred">Community &amp; Outgrower Operations, Kusada LGA</div>
+
+              <p class="leader-bio">
+                Coordinates smallholder farmer aggregation, rural logistics, and secondary school outreach across Kusada LGA for both agricultural off-take and GAISCLI workshops.
+              </p>
+
+              <div id="bio-uhb" class="leader-full-bio">
+                Manages farmgate crop aggregation from local soybean, cassava, and sorghum producer groups, oversees rural supply logistics, and coordinates directly with secondary school principals, teachers, and youth Digital Champions across Kusada Local Government Area.
+                <div class="leader-tags">
+                  <span class="domain-tag">Outgrower Aggregation</span>
+                  <span class="domain-tag">Rural Supply Logistics</span>
+                  <span class="domain-tag">School Outreach</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-bio-toggle" data-target="bio-uhb" aria-expanded="false">
+              <span>Read Full Bio</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         INTERACTIVE PARTNERSHIP & INQUIRY SECTION (#partner)
+         ======================================================================== -->
+    <section id="partner" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill gold">Partner With KAPPE</span>
+          <h2 class="section-title">Collaborate on Food Security &amp; Civic Resilience</h2>
+          <p class="section-subtitle">
+            Connect directly with our leadership team for wholesale grain distribution, smallholder outgrower programs, clean energy grants, or GAISCLI school partnerships.
+          </p>
+        </div>
+
+        <div class="partner-grid">
+          <div class="contact-cards">
+            <a href="https://wa.me/2347036712004" target="_blank" rel="noopener" class="contact-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-label">Phone &amp; WhatsApp Direct</div>
+                <div class="contact-value link">+234 703 671 2004</div>
+              </div>
+            </a>
+
+            <a href="mailto:kusadaagriculturalproductproce@gmail.com" class="contact-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <div class="contact-label">Official Enterprise Email</div>
+                <div class="contact-value link">kusadaagriculturalproductproce@gmail.com</div>
+              </div>
+            </a>
+
+            <div class="contact-card">
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="contact-label">Location &amp; Processing Facility</div>
+                <div class="contact-value">Hayin Gada / Along Ingawa Road (Opp. Pilot Primary School), Kusada LGA, Katsina State, Nigeria</div>
+              </div>
+            </div>
+
+            <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener" class="contact-card">
+              <div class="contact-icon" style="background:var(--gold-100);color:var(--gold-600);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div>
+                <div class="contact-label">Live Civic Tech Platform</div>
+                <div class="contact-value link">Launch GAISCLI Bilingual Offline PWA &rarr;</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="form-card">
+            <h3>Send an Instant Partnership Inquiry</h3>
+            <p class="form-sub">
+              Complete the form below and launch your pre-filled inquiry directly via WhatsApp or Email to our leadership team.
+            </p>
+
+            <div id="formStatus" class="form-status" role="alert"></div>
+
+            <form id="partnershipForm" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="senderName">Full Name *</label>
+                  <input type="text" id="senderName" name="senderName" class="form-control" placeholder="e.g., Amina Yusuf" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="senderOrg">Organization *</label>
+                  <input type="text" id="senderOrg" name="senderOrg" class="form-control" placeholder="e.g., Katsina Grain Distributors" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="partnershipInterest">Partnership Type *</label>
+                <select id="partnershipInterest" name="partnershipInterest" class="form-control" required>
+                  <option value="Wholesale/Retail Distribution">Wholesale/Retail Distribution</option>
+                  <option value="Smallholder Outgrower/Agri-Input">Smallholder Outgrower/Agri-Input</option>
+                  <option value="Grant/Clean Energy Funding">Grant/Clean Energy Funding</option>
+                  <option value="GAISCLI School & Civic Literacy Partner">GAISCLI School &amp; Civic Literacy Partner</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryMessage">Message *</label>
+                <textarea id="inquiryMessage" name="inquiryMessage" rows="4" class="form-control" placeholder="Share your distribution volume, school pilot interest, or partnership details..." required></textarea>
+              </div>
+
+              <div class="dispatch-buttons">
+                <button type="button" id="sendWhatsappBtn" class="btn-whatsapp">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <span>Send via WhatsApp</span>
+                </button>
+
+                <button type="button" id="sendEmailBtn" class="btn-email">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>Send via Email</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER WITH OFFICIAL KAPPE EMBLEM
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-box">
+            <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" fill="#FFFFFF" />
+              <path d="M26 76 A36 36 0 0 0 94 76 L87 72 A28 28 0 0 1 33 72 Z" fill="#CBD5E1" />
+              <path d="M35 84 L38 78 M47 89 L49 82 M60 91 L60 84 M73 89 L71 82 M85 84 L82 78" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M31 24 A44 44 0 1 0 101 74" stroke="#0f5132" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M56 96 C55 72 52 50 40 28" stroke="#0f5132" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M54 84 C38 80 28 73 22 66 C34 65 45 70 54 78 Z" fill="#166b43" />
+              <path d="M56 80 C72 76 84 68 92 56 C80 60 67 66 56 74 Z" fill="#0f5132" />
+              <ellipse cx="42" cy="58" rx="8" ry="3.5" transform="rotate(-32 42 58)" fill="#166b43" />
+              <ellipse cx="38" cy="48" rx="8" ry="3.5" transform="rotate(-32 38 48)" fill="#166b43" />
+              <ellipse cx="34" cy="38" rx="7.5" ry="3.2" transform="rotate(-32 34 38)" fill="#166b43" />
+              <ellipse cx="52" cy="52" rx="7.5" ry="3.2" transform="rotate(28 52 52)" fill="#0f5132" />
+              <ellipse cx="48" cy="42" rx="7.5" ry="3.2" transform="rotate(28 48 42)" fill="#0f5132" />
+              <ellipse cx="44" cy="32" rx="7" ry="3" transform="rotate(28 44 32)" fill="#0f5132" />
+              <path d="M57 68 C61 52 60 38 56 26" stroke="#166b43" stroke-width="3.5" stroke-linecap="round" />
+              <ellipse cx="55" cy="23" rx="6.5" ry="8.5" transform="rotate(-12 55 23)" fill="#f59e0b" stroke="#0f5132" stroke-width="2" />
+              <path d="M61 88 C65 68 74 50 92 30" stroke="#d99b16" stroke-width="3.8" stroke-linecap="round" />
+              <ellipse cx="70" cy="56" rx="7.5" ry="3.2" transform="rotate(-55 70 56)" fill="#d99b16" />
+              <ellipse cx="76" cy="47" rx="7.5" ry="3.2" transform="rotate(-55 76 47)" fill="#d99b16" />
+              <ellipse cx="82" cy="39" rx="7" ry="3" transform="rotate(-55 82 39)" fill="#f59e0b" />
+              <ellipse cx="78" cy="60" rx="7.5" ry="3.2" transform="rotate(-15 78 60)" fill="#f59e0b" />
+              <ellipse cx="84" cy="51" rx="7.5" ry="3.2" transform="rotate(-15 84 51)" fill="#f59e0b" />
+              <ellipse cx="90" cy="43" rx="7" ry="3" transform="rotate(-15 90 43)" fill="#d99b16" />
+            </svg>
+            <div class="brand-wordmark">
+              <span class="brand-title">KAPPE</span>
+              <span class="brand-subtitle">
+                Kusada Agricultural Product
+                <span>Processing Enterprises</span>
+              </span>
+            </div>
+          </div>
+
+          <p style="font-size:0.9rem;line-height:1.65;max-width:410px;">
+            Transforming locally harvested soybean, cassava, and sorghum into bio-fortified food staples while empowering youth, schools, and rural communities through bilingual offline civic literacy.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About KAPPE</a></li>
+            <li><a href="#solutions">Solutions &amp; GAISCLI</a></li>
+            <li><a href="#team">Core Leadership Team</a></li>
+            <li><a href="#partner">Partner With Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Direct Links &amp; Contact</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener" style="color:#f59e0b;font-weight:700;">
+                Launch GAISCLI Offline PWA &rarr;
+              </a>
+            </li>
+            <li><a href="tel:+2347036712004">+234 703 671 2004</a></li>
+            <li><a href="mailto:kusadaagriculturalproductproce@gmail.com">kusadaagriculturalproductproce@gmail.com</a></li>
+            <li>Kusada LGA, Katsina State, Nigeria</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Kusada Agricultural Product Processing Enterprises (KAPPE). All rights reserved.</p>
+        <p>https://kusada48.github.io/KAPPE/</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT: NAVIGATION, BIO DRAWERS & WHATSAPP/EMAIL DISPATCH
+       ======================================================================== -->
+  <script>
+    (function () {
+      try {
+        var menuBtn = document.getElementById('mobileMenuBtn');
+        var mobileDrawer = document.getElementById('mobileDrawer');
+
+        if (menuBtn && mobileDrawer) {
+          menuBtn.addEventListener('click', function () {
+            var isOpen = mobileDrawer.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+        }
+
+        // Smooth scroll with sticky header offset and visual highlight feedback
+        var hashLinks = document.querySelectorAll('a[href^="#"]');
+        hashLinks.forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var targetId = this.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+
+            var targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              e.preventDefault();
+
+              if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+                mobileDrawer.classList.remove('open');
+                if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+              }
+
+              var header = document.querySelector('.site-header');
+              var headerOffset = header ? header.offsetHeight + 14 : 90;
+              var elementTop = targetEl.getBoundingClientRect().top + window.pageYOffset;
+              var scrollToY = Math.max(0, elementTop - headerOffset);
+
+              window.scrollTo({
+                top: scrollToY,
+                behavior: 'smooth'
+              });
+
+              targetEl.classList.remove('section-highlight');
+              void targetEl.offsetWidth;
+              targetEl.classList.add('section-highlight');
+            }
+          });
+        });
+
+        // Expandable full biography cards for leadership team
+        var bioButtons = document.querySelectorAll('.btn-bio-toggle');
+        bioButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var targetId = this.getAttribute('data-target');
+            var bioPanel = document.getElementById(targetId);
+            if (!bioPanel) return;
+
+            var expanded = bioPanel.classList.toggle('expanded');
+            this.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            var label = this.querySelector('span');
+            if (label) {
+              label.textContent = expanded ? 'Hide Full Bio' : 'Read Full Bio';
+            }
+          });
+        });
+
+        // Partnership inquiry validation and WhatsApp / Email launch
+        var nameInput = document.getElementById('senderName');
+        var orgInput = document.getElementById('senderOrg');
+        var interestSelect = document.getElementById('partnershipInterest');
+        var messageInput = document.getElementById('inquiryMessage');
+        var statusBox = document.getElementById('formStatus');
+        var whatsappBtn = document.getElementById('sendWhatsappBtn');
+        var emailBtn = document.getElementById('sendEmailBtn');
+
+        function setStatus(type, msg) {
+          if (!statusBox) return;
+          statusBox.className = 'form-status ' + type;
+          statusBox.textContent = msg;
+        }
+
+        function buildInquiry() {
+          var senderName = nameInput ? nameInput.value.trim() : '';
+          var senderOrg = orgInput ? orgInput.value.trim() : '';
+          var interest = interestSelect ? interestSelect.value : 'General Inquiry';
+          var message = messageInput ? messageInput.value.trim() : '';
+
+          if (!senderName) {
+            setStatus('error', 'Please enter your Full Name before sending.');
+            if (nameInput) nameInput.focus();
+            return null;
+          }
+          if (!senderOrg) {
+            setStatus('error', 'Please enter your Organization name before sending.');
+            if (orgInput) orgInput.focus();
+            return null;
+          }
+          if (!message) {
+            setStatus('error', 'Please enter your partnership message before sending.');
+            if (messageInput) messageInput.focus();
+            return null;
+          }
+
+          var bodyText =
+            'Hello KAPPE Leadership Team,\n\n' +
+            'Full Name: ' + senderName + '\n' +
+            'Organization: ' + senderOrg + '\n' +
+            'Partnership Type: ' + interest + '\n\n' +
+            'Message:\n' + message;
+
+          return {
+            senderName: senderName,
+            senderOrg: senderOrg,
+            interest: interest,
+            bodyText: bodyText
+          };
+        }
+
+        if (whatsappBtn) {
+          whatsappBtn.addEventListener('click', function () {
+            var data = buildInquiry();
+            if (!data) return;
+            setStatus('success', 'Launching WhatsApp (+234 703 671 2004) with your inquiry...');
+            var url = 'https://wa.me/2347036712004?text=' + encodeURIComponent(data.bodyText);
+            window.open(url, '_blank', 'noopener');
+          });
+        }
+
+        if (emailBtn) {
+          emailBtn.addEventListener('click', function () {
+            var data = buildInquiry();
+            if (!data) return;
+            setStatus('success', 'Launching your Email app to kusadaagriculturalproductproce@gmail.com...');
+            var subject = 'KAPPE Partnership Inquiry: ' + data.interest + ' (' + data.senderName + ' - ' + data.senderOrg + ')';
+            var mailto =
+              'mailto:kusadaagriculturalproductproce@gmail.com?subject=' +
+              encodeURIComponent(subject) +
+              '&body=' +
+              encodeURIComponent(data.bodyText);
+            window.location.href = mailto;
+          });
+        }
+      } catch (err) {
+        // Keep page content visible even if a browser blocks a script API
+      }
+    })();
+  </script>
+</body>
+</html>
