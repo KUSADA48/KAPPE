@@ -24,6 +24,9 @@
       --gold-100: #fef3c7;
       --gold-50: #fffbeb;
 
+      --navy-950: #071739;
+      --navy-900: #0c2352;
+
       --surface-page: #f8faf8;
       --surface-card: #ffffff;
       --ink-primary: #0f172a;
@@ -52,7 +55,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-h) + 20px);
+      scroll-padding-top: calc(var(--header-h) + 56px);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 16px;
       line-height: 1.6;
@@ -73,6 +76,15 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--gold-400);
+      outline-offset: 2px;
     }
 
     ul {
@@ -161,7 +173,7 @@
     .desktop-nav {
       display: none;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .desktop-nav a {
@@ -173,7 +185,8 @@
       transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .desktop-nav a:hover {
+    .desktop-nav a:hover,
+    .desktop-nav a.active {
       color: var(--emerald-800);
       border-bottom-color: var(--gold-500);
     }
@@ -216,7 +229,6 @@
       cursor: pointer;
     }
 
-    /* Mobile quick-jump bar for one-tap section navigation */
     .mobile-quick-bar {
       display: flex;
       align-items: center;
@@ -468,7 +480,6 @@
       line-height: 1.3;
     }
 
-    /* Hero Right Card: Value Chain to Community */
     .hero-summary-card {
       background: rgba(5, 34, 20, 0.86);
       border: 1px solid rgba(245, 158, 11, 0.35);
@@ -580,7 +591,7 @@
 
     .section-header {
       text-align: center;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto 44px;
     }
 
@@ -935,7 +946,174 @@
     }
 
     /* ==========================================================================
-       7. CORE LEADERSHIP TEAM SECTION (#team) — 4 MEMBERS
+       7. PARTNERS, INSTITUTIONAL BACKING & ENDORSEMENTS (#partners)
+       ========================================================================== */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 780px) {
+      .partners-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .partner-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .partner-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(15, 81, 50, 0.35);
+    }
+
+    .partner-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .partner-badge.program {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+    }
+
+    .partner-badge.network {
+      background: rgba(12, 35, 82, 0.1);
+      color: var(--navy-900);
+      border: 1px solid rgba(12, 35, 82, 0.22);
+    }
+
+    .partner-badge.endorsement {
+      background: var(--gold-100);
+      color: #785308;
+    }
+
+    .partner-logo-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 108px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-page);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .partner-logo-slot.jceci-frame {
+      background: var(--navy-950);
+      border-color: var(--navy-900);
+    }
+
+    .partner-logo-slot img {
+      max-height: 82px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .partner-emblem-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--emerald-950);
+      font-size: 1rem;
+    }
+
+    .partner-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .partner-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .partner-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-800);
+    }
+
+    .pilot-schools-bar {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--gold-500);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 760px) {
+      .pilot-schools-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .pilot-schools-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--emerald-950);
+      margin-bottom: 4px;
+    }
+
+    .pilot-schools-copy {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .school-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .school-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      color: var(--emerald-900);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       8. CORE LEADERSHIP TEAM SECTION (#team) — 4 MEMBERS
        ========================================================================== */
     .leadership-grid {
       display: grid;
@@ -1086,7 +1264,7 @@
     }
 
     /* ==========================================================================
-       8. INTERACTIVE PARTNERSHIP & INQUIRY SECTION (#partner)
+       9. INTERACTIVE PARTNERSHIP & INQUIRY SECTION (#partner)
        ========================================================================== */
     .partner-grid {
       display: grid;
@@ -1301,7 +1479,7 @@
     }
 
     /* ==========================================================================
-       9. FOOTER & NAVIGATION HIGHLIGHT FEEDBACK
+       10. FOOTER & NAVIGATION HIGHLIGHT FEEDBACK
        ========================================================================== */
     .site-footer {
       background: var(--emerald-950);
@@ -1428,6 +1606,7 @@
       <nav class="desktop-nav" aria-label="Primary Navigation">
         <a href="#about">About</a>
         <a href="#solutions">Solutions</a>
+        <a href="#partners">Partners</a>
         <a href="#team">Team</a>
         <a href="#partner">Partner</a>
       </nav>
@@ -1437,7 +1616,7 @@
           <span>Partner</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
         </a>
-        <button type="button" id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
@@ -1447,6 +1626,7 @@
     <nav class="mobile-quick-bar" aria-label="Quick Section Jump">
       <a href="#about" class="mobile-quick-pill">About</a>
       <a href="#solutions" class="mobile-quick-pill">Solutions</a>
+      <a href="#partners" class="mobile-quick-pill">Partners</a>
       <a href="#team" class="mobile-quick-pill">Team</a>
       <a href="#partner" class="mobile-quick-pill">Partner</a>
     </nav>
@@ -1455,6 +1635,7 @@
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="#about">About KAPPE</a>
       <a href="#solutions">Solutions &amp; GAISCLI Initiative</a>
+      <a href="#partners">Partners, Backing &amp; Endorsements</a>
       <a href="#team">Core Leadership Team (4)</a>
       <a href="#partner">Partner &amp; Contact Form</a>
     </div>
@@ -1546,7 +1727,7 @@
 
           <div class="hero-card-footer">
             <span>Kusada LGA, Katsina</span>
-            <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener">
+            <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener noreferrer">
               <span>Launch GAISCLI PWA</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
@@ -1721,11 +1902,11 @@
               </div>
 
               <div class="rollout-banner">
-                <strong>School Rollout &amp; Council Endorsement:</strong> Launching at <strong>GSS Kusada</strong> and <strong>GDSS Dangamau</strong> with formal endorsement from <strong>Kusada Local Government Council (Executive Chairman Hon. Malam Sani Aminu Dangamau)</strong>, training teacher and student Digital Champions.
+                <strong>Civic Rollout &amp; Endorsement:</strong> Launching at <strong>GSS Kusada</strong> and <strong>GDSS Dangamau</strong> with formal civic/rollout endorsement from <strong>Kusada Local Government Council (Executive Chairman Hon. Malam Sani Aminu Dangamau)</strong>, training teacher and student Digital Champions.
               </div>
             </div>
 
-            <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener" class="btn-primary-gold" style="width:100%;">
+            <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener noreferrer" class="btn-primary-gold" style="width:100%;">
               <span>Open Live GAISCLI PWA &rarr;</span>
             </a>
           </article>
@@ -1734,9 +1915,98 @@
     </section>
 
     <!-- ========================================================================
+         PARTNERS, INSTITUTIONAL BACKING & ENDORSEMENTS (#partners)
+         ======================================================================== -->
+    <section id="partners" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-pill">Ecosystem &amp; Backing</span>
+          <h2 class="section-title">Partners, Programme Backing &amp; Civic Endorsements</h2>
+          <p class="section-subtitle">
+            Grounded in youth innovation alumni backing, pan-African entrepreneur networks, and grassroots civic endorsement in Kusada LGA.
+          </p>
+        </div>
+
+        <div class="partners-grid">
+          <!-- 1. YAI Programme -->
+          <article class="partner-card">
+            <div>
+              <span class="partner-badge program">Programme Alumni</span>
+              <div class="partner-logo-slot">
+                <div class="partner-emblem-mark">
+                  <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="22" fill="#dff2e8" stroke="#0f5132" stroke-width="2.5" />
+                    <path d="M14 31 C18 20, 29 15, 35 12" stroke="#0f5132" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="35" cy="12" r="4" fill="#f59e0b" />
+                  </svg>
+                  <span>Young Africa Innovates (YAI)</span>
+                </div>
+              </div>
+              <h3>UNDP &amp; Mastercard Foundation Alumni</h3>
+              <p>
+                Alumni enterprise supporting KAPPE’s bio-fortified agro-processing model, clean solar dehydration readiness, and youth-led rural value creation.
+              </p>
+            </div>
+            <div class="partner-meta">Enterprise &amp; Innovation Alumni</div>
+          </article>
+
+          <!-- 2. JCECI Network -->
+          <article class="partner-card">
+            <div>
+              <span class="partner-badge network">Entrepreneur Network</span>
+              <div class="partner-logo-slot jceci-frame">
+                <img src="1001560406.png" alt="JCECI — Plateforme Africaine des Jeunes Chefs d'Entreprise logo" />
+              </div>
+              <h3>JCECI (Plateforme Africaine des Jeunes Chefs d’Entreprise)</h3>
+              <p>
+                Regional African young business leaders platform connecting KAPPE with cross-border enterprise peers, governance practices, and market-access dialogue.
+              </p>
+            </div>
+            <div class="partner-meta">Pan-African Youth Enterprise Network</div>
+          </article>
+
+          <!-- 3. Kusada Local Government Council -->
+          <article class="partner-card">
+            <div>
+              <span class="partner-badge endorsement">Civic / Rollout Endorsement</span>
+              <div class="partner-logo-slot">
+                <div class="partner-emblem-mark">
+                  <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <rect x="5" y="6" width="38" height="36" rx="10" fill="#fffbeb" stroke="#d99b16" stroke-width="2.5" />
+                    <path d="M24 13 L33 18 L24 23 L15 18 Z" fill="#0f5132" />
+                    <path d="M16 26 H32 M16 32 H28" stroke="#b47d0e" stroke-width="3" stroke-linecap="round" />
+                  </svg>
+                  <span>Kusada LGA Council</span>
+                </div>
+              </div>
+              <h3>Kusada Local Government Council</h3>
+              <p>
+                Civic and rollout endorsement for GAISCLI school workshops and community literacy under Executive Chairman Hon. Malam Sani Aminu Dangamau.
+              </p>
+            </div>
+            <div class="partner-meta">Civic &amp; Rollout Endorsement (Katsina State)</div>
+          </article>
+        </div>
+
+        <div class="pilot-schools-bar">
+          <div>
+            <div class="pilot-schools-title">GAISCLI Pilot Schools &amp; Digital Champion Rollout</div>
+            <div class="pilot-schools-copy">
+              Coordinated school engagement and teacher/student verification training across Kusada Local Government Area.
+            </div>
+          </div>
+          <div class="school-pills">
+            <span class="school-pill">GSS Kusada</span>
+            <span class="school-pill">GDSS Dangamau</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
          CORE LEADERSHIP TEAM SECTION (#team) — 4 MEMBERS
          ======================================================================== -->
-    <section id="team" class="section">
+    <section id="team" class="section section-alt">
       <div class="container">
         <div class="section-header">
           <span class="section-pill">Core Leadership Team</span>
@@ -1774,7 +2044,7 @@
               </div>
             </div>
 
-            <button type="button" class="btn-bio-toggle" data-target="bio-ask" aria-expanded="false">
+            <button type="button" class="btn-bio-toggle" data-target="bio-ask" aria-expanded="false" aria-controls="bio-ask">
               <span>Read Full Bio</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
@@ -1807,7 +2077,7 @@
               </div>
             </div>
 
-            <button type="button" class="btn-bio-toggle" data-target="bio-gs" aria-expanded="false">
+            <button type="button" class="btn-bio-toggle" data-target="bio-gs" aria-expanded="false" aria-controls="bio-gs">
               <span>Read Full Bio</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
@@ -1842,7 +2112,7 @@
               </div>
             </div>
 
-            <button type="button" class="btn-bio-toggle" data-target="bio-ans" aria-expanded="false">
+            <button type="button" class="btn-bio-toggle" data-target="bio-ans" aria-expanded="false" aria-controls="bio-ans">
               <span>Read Full Bio</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
@@ -1875,7 +2145,7 @@
               </div>
             </div>
 
-            <button type="button" class="btn-bio-toggle" data-target="bio-uhb" aria-expanded="false">
+            <button type="button" class="btn-bio-toggle" data-target="bio-uhb" aria-expanded="false" aria-controls="bio-uhb">
               <span>Read Full Bio</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
@@ -1887,7 +2157,7 @@
     <!-- ========================================================================
          INTERACTIVE PARTNERSHIP & INQUIRY SECTION (#partner)
          ======================================================================== -->
-    <section id="partner" class="section section-alt">
+    <section id="partner" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-pill gold">Partner With KAPPE</span>
@@ -1899,7 +2169,7 @@
 
         <div class="partner-grid">
           <div class="contact-cards">
-            <a href="https://wa.me/2347036712004" target="_blank" rel="noopener" class="contact-card">
+            <a href="https://wa.me/2347036712004" target="_blank" rel="noopener noreferrer" class="contact-card">
               <div class="contact-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </div>
@@ -1929,7 +2199,7 @@
               </div>
             </div>
 
-            <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener" class="contact-card">
+            <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener noreferrer" class="contact-card">
               <div class="contact-icon" style="background:var(--gold-100);color:var(--gold-600);">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               </div>
@@ -1946,7 +2216,7 @@
               Complete the form below and launch your pre-filled inquiry directly via WhatsApp or Email to our leadership team.
             </p>
 
-            <div id="formStatus" class="form-status" role="alert"></div>
+            <div id="formStatus" class="form-status" role="alert" aria-live="polite"></div>
 
             <form id="partnershipForm" novalidate>
               <div class="form-row-2">
@@ -2046,6 +2316,7 @@
           <ul class="footer-links">
             <li><a href="#about">About KAPPE</a></li>
             <li><a href="#solutions">Solutions &amp; GAISCLI</a></li>
+            <li><a href="#partners">Partners &amp; Endorsements</a></li>
             <li><a href="#team">Core Leadership Team</a></li>
             <li><a href="#partner">Partner With Us</a></li>
           </ul>
@@ -2055,7 +2326,7 @@
           <h4 class="footer-heading">Direct Links &amp; Contact</h4>
           <ul class="footer-links">
             <li>
-              <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener" style="color:#f59e0b;font-weight:700;">
+              <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener noreferrer" style="color:#f59e0b;font-weight:700;">
                 Launch GAISCLI Offline PWA &rarr;
               </a>
             </li>
@@ -2122,6 +2393,32 @@
           });
         });
 
+        // Active desktop nav link highlight on scroll
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll('.desktop-nav a[href^="#"]'));
+        var trackedSections = navLinks
+          .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+          .filter(Boolean);
+
+        function updateActiveNav() {
+          var header = document.querySelector('.site-header');
+          var offset = (header ? header.offsetHeight : 76) + 40;
+          var currentId = '';
+
+          trackedSections.forEach(function (sec) {
+            var top = sec.getBoundingClientRect().top;
+            if (top <= offset) {
+              currentId = '#' + sec.id;
+            }
+          });
+
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('href') === currentId);
+          });
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
         // Expandable full biography cards for leadership team
         var bioButtons = document.querySelectorAll('.btn-bio-toggle');
         bioButtons.forEach(function (btn) {
@@ -2140,6 +2437,7 @@
         });
 
         // Partnership inquiry validation and WhatsApp / Email launch
+        var form = document.getElementById('partnershipForm');
         var nameInput = document.getElementById('senderName');
         var orgInput = document.getElementById('senderOrg');
         var interestSelect = document.getElementById('partnershipInterest');
@@ -2197,7 +2495,7 @@
             if (!data) return;
             setStatus('success', 'Launching WhatsApp (+234 703 671 2004) with your inquiry...');
             var url = 'https://wa.me/2347036712004?text=' + encodeURIComponent(data.bodyText);
-            window.open(url, '_blank', 'noopener');
+            window.open(url, '_blank', 'noopener,noreferrer');
           });
         }
 
@@ -2213,6 +2511,13 @@
               '&body=' +
               encodeURIComponent(data.bodyText);
             window.location.href = mailto;
+          });
+        }
+
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (whatsappBtn) whatsappBtn.click();
           });
         }
       } catch (err) {
