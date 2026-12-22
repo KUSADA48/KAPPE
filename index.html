@@ -1012,18 +1012,39 @@
       align-items: center;
       justify-content: center;
       min-height: 116px;
-      padding: 10px;
+      padding: 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-soft);
-      background: var(--surface-page);
+      background: #ffffff;
       margin-bottom: 16px;
       overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    a.partner-logo-slot:hover {
+      border-color: var(--emerald-800);
+      transform: translateY(-2px);
     }
 
     .partner-logo-slot img {
       max-height: 96px;
       width: auto;
       object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .partner-title-link {
+      color: var(--ink-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .partner-title-link:hover {
+      color: var(--emerald-800);
+      text-decoration: underline;
     }
 
     .partner-emblem-mark {
@@ -1055,6 +1076,10 @@
       border-top: 1px solid #f1f5f9;
       font-size: 0.78rem;
       font-weight: 700;
+      color: var(--emerald-800);
+    }
+
+    .partner-meta .partner-title-link {
       color: var(--emerald-800);
     }
 
@@ -1945,19 +1970,28 @@
             <div class="partner-meta">Enterprise &amp; Innovation Alumni</div>
           </article>
 
-          <!-- 2. JCECI Network -->
+          <!-- 2. JCECI Network (Linked to Official Platform & Seam-Blended Logo) -->
           <article class="partner-card">
             <div>
               <span class="partner-badge network">Entrepreneur Network</span>
-              <div class="partner-logo-slot">
+              <a href="https://www.jceci.com/en" target="_blank" rel="noopener noreferrer" class="partner-logo-slot" aria-label="Visit JCECI official platform">
                 <img src="./jceci-logo-light.jpg" alt="JCECI — Plateforme Africaine des Jeunes Chefs d'Entreprise logo" loading="lazy" />
-              </div>
-              <h3>JCECI (Plateforme Africaine des Jeunes Chefs d’Entreprise)</h3>
+              </a>
+              <h3>
+                <a href="https://www.jceci.com/en" target="_blank" rel="noopener noreferrer" class="partner-title-link">
+                  <span>JCECI (Plateforme Africaine des Jeunes Chefs d’Entreprise)</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </h3>
               <p>
                 Regional African young business leaders platform connecting KAPPE with cross-border enterprise peers, governance practices, and market-access dialogue.
               </p>
             </div>
-            <div class="partner-meta">Pan-African Youth Enterprise Network</div>
+            <div class="partner-meta">
+              <a href="https://www.jceci.com/en" target="_blank" rel="noopener noreferrer" class="partner-title-link">
+                Visit JCECI Platform &rarr;
+              </a>
+            </div>
           </article>
 
           <!-- 3. Kusada Local Government Council -->
@@ -2323,6 +2357,11 @@
             <li>
               <a href="https://kusada48.github.io/Gida_gida_Pwa/" target="_blank" rel="noopener noreferrer" style="color:#f59e0b;font-weight:700;">
                 Launch GAISCLI Offline PWA &rarr;
+              </a>
+            </li>
+            <li>
+              <a href="https://www.jceci.com/en" target="_blank" rel="noopener noreferrer">
+                JCECI Partner Platform &rarr;
               </a>
             </li>
             <li><a href="tel:+2347036712004">+234 703 671 2004</a></li>
